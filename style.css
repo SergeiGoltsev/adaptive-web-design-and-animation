@@ -1,0 +1,208 @@
+body {
+    margin: 0;
+    background: #000000;
+}
+
+.banner {
+    position: relative;
+    width: auto;
+    max-width: 414px;
+    height: auto;
+    max-height: 100vh;
+    aspect-ratio: 1 / 1.517;
+    margin: 0 auto;
+    /*background: linear-gradient(to bottom, #01040d 0%, #008aef 77%, #008aef);*/
+    background: #000 bottom center / 100% no-repeat url("img/bg.png");
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    overflow: hidden;
+}
+
+.banner * {
+    box-sizing: border-box;
+}
+
+.banner:before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    bottom: 0;
+    background: transparent bottom center / contain no-repeat url("img/pers.png");
+    z-index: 2;
+}
+
+.banner-content {
+    width: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+.banner-world {
+    position: relative;
+    max-width: 397px;
+    width: 96%;
+    margin: 8% auto 6%;
+    padding: 2.4% 3.7%;
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1;
+    overflow: visible;
+}
+
+.banner-world__img {
+    width: 100%;
+    height: auto;
+    display: block;
+    clip-path: inset(0 100% 0 0);
+    animation: addLetters 2s step-end forwards;
+    animation-delay: 0.1s;
+}
+
+@keyframes addLetters {
+    0%   { clip-path: inset(0 100% 0 0); }
+    14%  { clip-path: inset(0 86% 0 0); }  /*П*/
+    23%  { clip-path: inset(0 77% 0 0); }  /*Р*/
+    32%  { clip-path: inset(0 68% 0 0); }  /*И*/
+    42%  { clip-path: inset(0 58% 0 0); }  /*В*/
+    50%  { clip-path: inset(0 50% 0 0); }  /*Е*/
+    58%  { clip-path: inset(0 42% 0 0); }  /*Т*/
+    78%  { clip-path: inset(0 22% 0 0); }  /*М*/
+    88%  { clip-path: inset(0 12% 0 0); }  /*И*/
+    100% { clip-path: inset(0 0% 0 0); }   /*Р*/
+}
+
+.banner-world__cursor {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 0;
+    width: 1px;
+    height: 70%;
+    background: #fff;
+    animation: moveCursor 2s step-end forwards;
+    animation-delay: 0s;
+}
+
+@keyframes moveCursor {
+    0%   { left: 3%; }
+    14%  { left: 20%; } /*П*/
+    23%  { left: 27%; } /*Р*/
+    32%  { left: 35%; } /*И*/
+    42%  { left: 43%; } /*В*/
+    50%  { left: 50%; } /*Е*/
+    58%  { left: 58%; } /*Т*/
+    78%  { left: 75%; } /*М*/
+    88%  { left: 84%; } /*И*/
+    100% { left: 97%; } /*Р*/
+}
+
+.banner-world__borders {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 5px;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.banner-world__borders span {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    height: 100%;
+    border-radius: 5px;
+    /*border: 2px solid #fff;*/
+    border: clamp(1px, 0.48vw, 2px) solid #fff;
+}
+
+.banner-world__borders span {
+    animation: worldAnimation 9s infinite linear;
+}
+
+.banner-world__borders span:nth-of-type(1) {animation-delay: 0s; border-color: #ff3334;}
+.banner-world__borders span:nth-of-type(2) {animation-delay: 1.5s; border-color: #37feff;}
+.banner-world__borders span:nth-of-type(3) {animation-delay: 3s; border-color: #ff3334;}
+.banner-world__borders span:nth-of-type(4) {animation-delay: 4.5s; border-color: #37feff;}
+.banner-world__borders span:nth-of-type(5) {animation-delay: 6s; border-color: #ff3334;}
+.banner-world__borders span:nth-of-type(6) {animation-delay: 7.5s; border-color: #37feff;}
+.banner-world__borders span:nth-of-type(7) {animation: none;}
+
+@keyframes worldAnimation {
+    from {
+        width: 100%;
+        height: 100%;
+        /*border-bottom-width: 2px;*/
+        border-bottom-width: clamp(1px, 0.5vw, 2px);
+        top: 0;
+    }
+
+    to {
+        width: 1000%;
+        height: 1000%;
+        /*border-bottom-width: 28px;*/
+        border-bottom-width: clamp(1px, 20vw, 28px);
+        top: -100%;
+    }
+}
+
+.banner-content {
+    position: relative;
+    z-index: 2;
+}
+
+.banner-content__logo-block {
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    gap: 4.8%;
+    padding: 0 6% 0 2.4%;
+}
+
+.banner-content__logo {
+    max-width: 272px;
+    width: 65%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.banner-content__logo img {
+    width: 100%;
+    height: auto;
+}
+
+.banner-content__button {
+    margin-top: 1%;
+    max-width: 120px;
+    width: 40%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.banner-content__button img {
+    width: 100%;
+    height: auto;
+}
+
+.banner-content__text {
+    margin: 6% auto 6%;
+    max-width: 424px;
+    width: 88.35%;
+    height: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.banner-content__text img {
+    width: 100%;
+    height: auto;
+}
